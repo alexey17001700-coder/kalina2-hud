@@ -665,20 +665,62 @@ function drawCar3D(t,spd,themeIdx){
     carCtx.fill();
   });
 
-  /* Фары (свечение) */
+  /* Колёсные арки */
+  ARCHES.forEach(function(arc){
+    carCtx.beginPath();
+    arc.forEach(function(p,j){
+      var q=carProject(p);
+      j?carCtx.lineTo(q[0],q[1]):carCtx.moveTo(q[0],q[1]);
+    });
+    carCtx.strokeStyle=hexA(th.cyan,0.45);
+    carCtx.lineWidth=1.2;
+    carCtx.stroke();
+  });
+
+  /* Фары (свечение) — вытянутые, по бокам решётки */
   [headL,headR].forEach(function(hp){
-    var g=carCtx.createRadialGradient(hp[0],hp[1],0,hp[0],hp[1],16);
-    g.addColorStop(0,'rgba(255,245,190,.9)');
+    var g=carCtx.createRadialGradient(hp[0],hp[1],0,hp[0],hp[1],13);
+    g.addColorStop(0,'rgba(255,245,190,.85)');
     g.addColorStop(1,'rgba(255,245,190,0)');
     carCtx.fillStyle=g;
     carCtx.beginPath();
-    carCtx.arc(hp[0],hp[1],16,0,Math.PI*2);
+    carCtx.arc(hp[0],hp[1],13,0,Math.PI*2);
+    carCtx.fill();
+  });
+
+  /* Решётка радиатора (X-образная, как у Kalina 2) */
+  var grille=[[-13,-11,66],[13,-11,66],[13,-5,66],[-13,-5,66]].map(carProject);
+  carCtx.beginPath();
+  grille.forEach(function(p,j){ j?carCtx.lineTo(p[0],p[1]):carCtx.moveTo(p[0],p[1]); });
+  carCtx.closePath();
+  carCtx.fillStyle=hexA(th.cyan,0.10);
+  carCtx.fill();
+  carCtx.strokeStyle=hexA(th.cyan,0.6);
+  carCtx.lineWidth=1;
+  carCtx.stroke();
+  var gxA=carProject([-13,-11,66]), gxB=carProject([13,-5,66]);
+  var gxC=carProject([13,-11,66]),  gxD=carProject([-13,-5,66]);
+  carCtx.strokeStyle=hexA(th.cyan,0.45);
+  carCtx.beginPath();
+  carCtx.moveTo(gxA[0],gxA[1]); carCtx.lineTo(gxB[0],gxB[1]);
+  carCtx.moveTo(gxC[0],gxC[1]); carCtx.lineTo(gxD[0],gxD[1]);
+  carCtx.stroke();
+
+  /* Задние фонари */
+  [[-18,-6,-66],[18,-6,-66]].forEach(function(c){
+    var p=carProject(c);
+    var g=carCtx.createRadialGradient(p[0],p[1],0,p[0],p[1],10);
+    g.addColorStop(0,hexA(th.mag,.75));
+    g.addColorStop(1,hexA(th.mag,0));
+    carCtx.fillStyle=g;
+    carCtx.beginPath();
+    carCtx.arc(p[0],p[1],10,0,Math.PI*2);
     carCtx.fill();
   });
 
   /* Конусы фар */
-  var beamPtsL=[carProject([-18,-1,58]),carProject([-28,-6,90]),carProject([-8,-6,90])];
-  var beamPtsR=[carProject([18,-1,58]), carProject([8,-6,90]), carProject([28,-6,90])];
+  var beamPtsL=[carProject([-17,-6,66]),carProject([-30,-11,96]),carProject([-6,-11,96])];
+  var beamPtsR=[carProject([17,-6,66]), carProject([6,-11,96]), carProject([30,-11,96])];
   [beamPtsL,beamPtsR].forEach(function(bp){
     carCtx.beginPath();
     bp.forEach(function(p,j){ j?carCtx.lineTo(p[0],p[1]):carCtx.moveTo(p[0],p[1]); });
