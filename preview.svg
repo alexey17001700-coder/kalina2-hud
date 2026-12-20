@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" font-family="Rajdhani, Inter, Segoe UI, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="0%" r="110%">
+      <stop offset="0%" stop-color="#0A1622"/>
+      <stop offset="45%" stop-color="#060A10"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </radialGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#35D6FF" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#35D6FF" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="480" rx="6" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="799" height="479" rx="6" fill="none" stroke="#35D6FF" stroke-opacity=".15"/>
+
+  <!-- верхняя строка -->
+  <circle cx="16" cy="15" r="2.5" fill="#6CFF8A"/>
+  <text x="24" y="19" fill="#5A7A92" font-size="10" letter-spacing="1.6">CAN OK</text>
+  <text x="86" y="19" fill="#5A7A92" font-size="10" letter-spacing="1.6">GPS LOCKED</text>
+  <text x="742" y="19" fill="#5A7A92" font-size="10" letter-spacing="1.6">23:55</text>
+  <circle cx="700" cy="15" r="8" fill="#35D6FF" stroke="#fff" stroke-width="1"/>
+  <circle cx="722" cy="15" r="8" fill="#FFB23E" stroke="#ffffff" stroke-opacity=".22"/>
+  <circle cx="744" cy="15" r="8" fill="#6CFF8A" stroke="#ffffff" stroke-opacity=".22"/>
+  <circle cx="766" cy="15" r="8" fill="#D5DCE4" stroke="#ffffff" stroke-opacity=".22"/>
+
+  <!-- левый циферблат -->
+  <g>
+    <path d="M 57.3 236.7 A 100 100 0 1 1 198.7 236.7" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="9"/>
+    <path d="M 57.3 236.7 A 100 100 0 0 1 82.6 76.9" fill="none" stroke="#35D6FF" stroke-width="8" stroke-linecap="round"/>
+    <line x1="128" y1="166" x2="82.6" y2="76.9" stroke="#35D6FF" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="128" cy="166" r="7" fill="#060A10" stroke="#35D6FF" stroke-opacity=".55"/>
+    <text x="128" y="104" fill="#E8F4FF" fill-opacity=".55" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="1.5">ОБОРОТЫ</text>
+    <text x="128" y="210" fill="#E8F4FF" font-size="40" font-weight="300" text-anchor="middle">2450</text>
+    <text x="128" y="228" fill="#E8F4FF" fill-opacity=".5" font-size="11" text-anchor="middle">об/мин</text>
+    <text x="128" y="246" fill="#5A7A92" font-size="9" text-anchor="middle">ТЕМП 89°C</text>
+  </g>
+
+  <!-- правый циферблат -->
+  <g>
+    <path d="M 601.3 236.7 A 100 100 0 1 1 742.7 236.7" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="9"/>
+    <path d="M 601.3 236.7 A 100 100 0 0 1 626.6 76.9" fill="none" stroke="#35D6FF" stroke-width="8" stroke-linecap="round"/>
+    <line x1="672" y1="166" x2="626.6" y2="76.9" stroke="#35D6FF" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="672" cy="166" r="7" fill="#060A10" stroke="#35D6FF" stroke-opacity=".55"/>
+    <text x="672" y="104" fill="#E8F4FF" fill-opacity=".55" font-size="10" font-weight="600" text-anchor="middle" letter-spacing="1.5">СКОРОСТЬ</text>
+    <text x="672" y="210" fill="#E8F4FF" font-size="40" font-weight="300" text-anchor="middle">78</text>
+    <text x="672" y="228" fill="#E8F4FF" fill-opacity=".5" font-size="11" text-anchor="middle">км/ч</text>
+    <text x="672" y="246" fill="#5A7A92" font-size="9" text-anchor="middle">ТОПЛ 32.5 л</text>
+  </g>
+
+  <!-- машинка -->
+  <g transform="translate(325,36)">
+    <polygon points="62,38 40,2 66,2" fill="#FFF0B4" fill-opacity=".18"/>
+    <polygon points="88,38 84,2 110,2" fill="#FFF0B4" fill-opacity=".18"/>
+    <path d="M62 32 Q62 26 68 26 L82 26 Q88 26 88 32 L90 98 Q90 104 84 104 L66 104 Q60 104 60 98 Z"
+          fill="url(#car)" stroke="#35D6FF" stroke-opacity=".9" stroke-width="1.2"/>
+    <path d="M67 38 L83 38 L82 52 L68 52 Z" fill="#35D6FF" fill-opacity=".22" stroke="#35D6FF" stroke-opacity=".55" stroke-width=".8"/>
+    <path d="M69 82 L81 82 L80 94 L70 94 Z" fill="#35D6FF" fill-opacity=".22" stroke="#35D6FF" stroke-opacity=".55" stroke-width=".8"/>
+    <rect x="54" y="48" width="6" height="12" rx="2" fill="#35D6FF" fill-opacity=".35" stroke="#35D6FF" stroke-opacity=".7" stroke-width=".7"/>
+    <rect x="90" y="48" width="6" height="12" rx="2" fill="#35D6FF" fill-opacity=".35" stroke="#35D6FF" stroke-opacity=".7" stroke-width=".7"/>
+    <rect x="54" y="78" width="6" height="12" rx="2" fill="#35D6FF" fill-opacity=".35" stroke="#35D6FF" stroke-opacity=".7" stroke-width=".7"/>
+    <rect x="90" y="78" width="6" height="12" rx="2" fill="#35D6FF" fill-opacity=".35" stroke="#35D6FF" stroke-opacity=".7" stroke-width=".7"/>
+    <rect x="58" y="60" width="34" height="1.5" fill="#6CFF8A" fill-opacity=".85"/>
+  </g>
+
+  <!-- центральный блок -->
+  <text x="400" y="212" fill="#E8F4FF" font-size="34" font-weight="300" text-anchor="middle" letter-spacing="2">23:55</text>
+  <text x="400" y="228" fill="#5A7A92" font-size="10" text-anchor="middle" letter-spacing="1.8">Воскресенье · 9 января</text>
+  <text x="400" y="248" fill="#35D6FF" font-size="10" text-anchor="middle" letter-spacing="1.2">ТО · 50.4 тыс.км · 328 км</text>
+  <text x="400" y="264" fill="#5A7A92" font-size="10" text-anchor="middle" letter-spacing="1.2">ОДОМЕТР <tspan fill="#E8F4FF">281 580</tspan> км</text>
+
+  <!-- пилюля лимита -->
+  <rect x="646" y="300" width="132" height="44" rx="22" fill="#35D6FF" fill-opacity=".06" stroke="#35D6FF" stroke-opacity=".18"/>
+  <text x="700" y="327" fill="#5A7A92" font-size="10" text-anchor="middle" letter-spacing="1.8">ЛИМИТ</text>
+  <text x="748" y="328" fill="#35D6FF" font-size="15" font-weight="600" text-anchor="middle">60</text>
+
+  <!-- нижняя строка -->
+  <line x1="0" y1="450" x2="800" y2="450" stroke="#35D6FF" stroke-opacity=".12"/>
+  <g fill="#5A7A92" font-size="10" letter-spacing="1.1">
+    <text x="14" y="471">TEMP <tspan fill="#E8F4FF">89°</tspan></text>
+    <text x="140" y="471">ТОПЛ <tspan fill="#E8F4FF">32.5л</tspan></text>
+    <text x="280" y="471">ЗАПАС <tspan fill="#E8F4FF">328км</tspan></text>
+    <text x="430" y="471">РАСХОД <tspan fill="#E8F4FF">9.8</tspan></text>
+    <text x="580" y="471">ВОЛЬТ <tspan fill="#E8F4FF">14.1</tspan></text>
+    <text x="720" y="471">BT <tspan fill="#E8F4FF">ON</tspan></text>
+  </g>
+
+  <!-- нижнее меню -->
+  <line x1="0" y1="398" x2="800" y2="398" stroke="#35D6FF" stroke-opacity=".14"/>
+  <rect x="0" y="398" width="800" height="52" fill="#020408" fill-opacity=".55"/>
+  <g font-size="8" letter-spacing="1.6" text-anchor="middle">
+    <rect x="60" y="398" width="80" height="2" fill="#35D6FF"/>
+    <circle cx="100" cy="418" r="8" fill="none" stroke="#35D6FF" stroke-width="1.6"/>
+    <line x1="100" y1="418" x2="104" y2="414" stroke="#35D6FF" stroke-width="1.6"/>
+    <text x="100" y="441" fill="#E8F4FF">ПРИБОРЫ</text>
+
+    <path d="M 296 410 L 289 420 h 5 l -1 6 7 -9 h -5 z" fill="none" stroke="#5A7A92" stroke-width="1.6"/>
+    <text x="300" y="441" fill="#5A7A92">СПОРТ</text>
+
+    <path d="M 492 420 h 4 l 2 -6 4 12 2 -8 2 4 h 4" fill="none" stroke="#5A7A92" stroke-width="1.6"/>
+    <text x="500" y="441" fill="#5A7A92">ДИАГНОСТ</text>
+
+    <rect x="690" y="410" width="6" height="6" rx="1" fill="none" stroke="#5A7A92" stroke-width="1.6"/>
+    <rect x="702" y="410" width="6" height="6" rx="1" fill="none" stroke="#5A7A92" stroke-width="1.6"/>
+    <rect x="690" y="422" width="6" height="6" rx="1" fill="none" stroke="#5A7A92" stroke-width="1.6"/>
+    <rect x="702" y="422" width="6" height="6" rx="1" fill="none" stroke="#5A7A92" stroke-width="1.6"/>
+    <text x="700" y="441" fill="#5A7A92">МЕНЮ</text>
+  </g>
+</svg>
