@@ -651,13 +651,16 @@ function cycleUnits(){
 function attachRipple(el){
   el.addEventListener('pointerdown',function(e){
     var r=el.getBoundingClientRect();
-    var size=Math.max(r.width,r.height);
+    /* rect и clientX/clientY — в масштабированных пикселях,
+       а ripple живёт в локальных координатах элемента: делим на SCALE */
+    var k=SCALE||1;
+    var size=Math.max(r.width,r.height)/k;
     var rip=document.createElement('span');
     rip.className='rip';
     rip.style.width=size+'px';
     rip.style.height=size+'px';
-    rip.style.left=(e.clientX-r.left-size/2)+'px';
-    rip.style.top=(e.clientY-r.top-size/2)+'px';
+    rip.style.left=((e.clientX-r.left)/k-size/2)+'px';
+    rip.style.top=((e.clientY-r.top)/k-size/2)+'px';
     el.appendChild(rip);
     setTimeout(function(){ if(rip.parentNode) rip.parentNode.removeChild(rip); },520);
   });
