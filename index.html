@@ -378,10 +378,12 @@ body{
 
 /* ====================== МАСШТАБИРОВАНИЕ СЦЕНЫ ====================== */
 var screenEl=document.getElementById('screen');
+var SCALE=1;   /* текущий масштаб сцены — нужен для корректного ripple */
 function fit(){
   var pad=16;
   var s=Math.min((window.innerWidth-pad)/800,(window.innerHeight-pad)/480);
   if(!isFinite(s)||s<=0) s=1;
+  SCALE=s;
   var x=(window.innerWidth-800*s)/2;
   var y=(window.innerHeight-480*s)/2;
   screenEl.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
