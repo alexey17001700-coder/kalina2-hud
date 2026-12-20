@@ -389,21 +389,8 @@ function applyTheme(i){
   });
   var tt=document.getElementById('tTheme'); if(tt) tt.textContent=t.name;
 
-  var s1=document.querySelector('#carBody stop:first-child');
-  var s2=document.querySelector('#carBody stop:last-child');
-  if(s1) s1.setAttribute('stop-color',hexA(t.cyan,.55));
-  if(s2) s2.setAttribute('stop-color',hexA(t.cyan,.12));
-  document.querySelectorAll('#carBox .car-line').forEach(function(p){
-    p.setAttribute('stroke',hexA(t.cyan,.9));
-  });
-  document.querySelectorAll('#carBox .car-glass').forEach(function(p){
-    p.setAttribute('stroke',hexA(t.cyan,.55));
-    p.setAttribute('fill',hexA(t.cyan,.22));
-  });
-  document.querySelectorAll('#carBox .car-wheel').forEach(function(p){
-    p.setAttribute('stroke',hexA(t.cyan,.7));
-    p.setAttribute('fill',hexA(t.cyan,.35));
-  });
+  /* Старая плоская SVG-машинка удалена.
+     3D-голограмма берёт цвета напрямую из THEMES[thIdx] внутри drawCar3D(). */
 }
 
 /* ====================== CANVAS: ЧЁТКОСТЬ ====================== */
