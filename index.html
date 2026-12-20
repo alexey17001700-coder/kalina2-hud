@@ -676,6 +676,7 @@ function renderGauges(){
   var spdMax=(mode===1)?220:200;
   drawGauge(ctxL,rpm,rpmMax,'об/мин','ОБОРОТЫ','ТЕМП '+Math.round(temp)+'\u00B0C',t.cyan,t.mag);
   drawGauge(ctxR,speed,spdMax,'км/ч','СКОРОСТЬ','ТОПЛ '+fuel.toFixed(1)+' л',t.cyan,t.mag);
+  drawCar3D(simT,speed,thIdx);
 }
 
 function renderText(){
