@@ -573,7 +573,7 @@ function carProject(p){
   var y2=y*cx-z*sx;
   var z2=y*sx+z*cx;
   var fov=220, dist=180;
-  var s=fov/(fov+z2+dist);
+  var s=(fov/(fov+z2+dist))*CAR_SCALE;
   return [CAR_CX+x*s, CAR_CY-y2*s, z2];
 }
 
