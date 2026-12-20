@@ -573,9 +573,19 @@ function wheelPts(cx,cy,cz,r){
   return pts;
 }
 var WHEELS=[
-  wheelPts(-28,-8,36,10), wheelPts(28,-8,36,10),
-  wheelPts(-28,-8,-38,10), wheelPts(28,-8,-38,10)
+  wheelPts(-27,-4,41,10), wheelPts(27,-4,41,10),
+  wheelPts(-27,-4,-41,10), wheelPts(27,-4,-41,10)
 ];
+/* Колёсные арки (дуги над колёсами) */
+var ARCHES=[];
+[[-27,41],[27,41],[-27,-41],[27,-41]].forEach(function(a){
+  var pts=[];
+  for(var i=0;i<=8;i++){
+    var ang=Math.PI*(i/8);
+    pts.push([a[0],-4+Math.sin(ang)*13,a[1]+Math.cos(ang)*13]);
+  }
+  ARCHES.push(pts);
+});
 
 var carRotY=0, carRotX=-0.55;
 
