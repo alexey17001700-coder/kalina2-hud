@@ -611,8 +611,8 @@ function drawCar3D(t,spd,themeIdx){
   carRotY+=0.008;
   carRotX=-0.55-Math.min(0.15,spd/400);
 
-  var headL=carProject([-18,-1,58]);
-  var headR=carProject([18,-1,58]);
+  var headL=carProject([-17,-6,66]);
+  var headR=carProject([17,-6,66]);
 
   /* Сканирующая плоскость (Y плавает от -12 до 24) */
   var scanY=-12+((t*22)%36);
