@@ -207,37 +207,7 @@ body{
   <!-- ЦЕНТР -->
   <div id="center">
     <div id="carBox">
-      <svg viewBox="0 0 150 130">
-        <defs>
-          <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="rgba(53,214,255,.55)"/>
-            <stop offset="100%" stop-color="rgba(53,214,255,.12)"/>
-          </linearGradient>
-          <radialGradient id="beam" cx="50%" cy="0%" r="90%">
-            <stop offset="0%" stop-color="rgba(255,240,180,.75)"/>
-            <stop offset="100%" stop-color="rgba(255,240,180,0)"/>
-          </radialGradient>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="1.6" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        <polygon class="beam" points="62,38 40,2 66,2" fill="url(#beam)"/>
-        <polygon class="beam" points="88,38 84,2 110,2" fill="url(#beam)"/>
-        <g filter="url(#glow)">
-          <path class="car-line" d="M62 32 Q62 26 68 26 L82 26 Q88 26 88 32 L90 98 Q90 104 84 104 L66 104 Q60 104 60 98 Z"
-                fill="url(#carBody)" stroke="rgba(53,214,255,.9)" stroke-width="1.2"/>
-          <path class="car-glass" d="M67 38 L83 38 L82 52 L68 52 Z"
-                fill="rgba(53,214,255,.22)" stroke="rgba(53,214,255,.55)" stroke-width=".8"/>
-          <path class="car-glass" d="M69 82 L81 82 L80 94 L70 94 Z"
-                fill="rgba(53,214,255,.22)" stroke="rgba(53,214,255,.55)" stroke-width=".8"/>
-          <rect class="car-wheel" x="54" y="48" width="6" height="12" rx="2" fill="rgba(53,214,255,.35)" stroke="rgba(53,214,255,.7)" stroke-width=".7"/>
-          <rect class="car-wheel" x="90" y="48" width="6" height="12" rx="2" fill="rgba(53,214,255,.35)" stroke="rgba(53,214,255,.7)" stroke-width=".7"/>
-          <rect class="car-wheel" x="54" y="78" width="6" height="12" rx="2" fill="rgba(53,214,255,.35)" stroke="rgba(53,214,255,.7)" stroke-width=".7"/>
-          <rect class="car-wheel" x="90" y="78" width="6" height="12" rx="2" fill="rgba(53,214,255,.35)" stroke="rgba(53,214,255,.7)" stroke-width=".7"/>
-        </g>
-        <rect id="scanBeam" x="58" y="30" width="34" height="1.5" fill="rgba(108,255,138,.85)"/>
-      </svg>
+      <canvas id="car3d" width="220" height="170"></canvas>
     </div>
 
     <div id="infoBlock">
