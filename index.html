@@ -516,6 +516,7 @@ var UNITS=['КМ / Л','МИЛЬ / ГАЛ'];
 var carCanvas=document.getElementById('car3d');
 var carCtx=carCanvas?carCanvas.getContext('2d'):null;
 var CAR_W=220, CAR_H=170;
+var CAR_SCALE=2.0;
 var CAR_CX=CAR_W/2, CAR_CY=CAR_H/2+8;
 var CAR_DPR=Math.min(2,window.devicePixelRatio||1);
 if(carCtx){
