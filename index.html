@@ -512,6 +512,164 @@ var simT=0, lastT=performance.now(), uiAcc=0;
 var BRIGHT=[100,80,60,40];
 var UNITS=['КМ / Л','МИЛЬ / ГАЛ'];
 
+/* ====================== 3D МАШИНКА (Canvas 2D голограмма) ====================== */
+var carCanvas=document.getElementById('car3d');
+var carCtx=carCanvas?carCanvas.getContext('2d'):null;
+var CAR_W=220, CAR_H=170;
+var CAR_CX=CAR_W/2, CAR_CY=CAR_H/2+8;
+var CAR_DPR=Math.min(2,window.devicePixelRatio||1);
+if(carCtx){
+  carCanvas.width=Math.round(CAR_W*CAR_DPR);
+  carCanvas.height=Math.round(CAR_H*CAR_DPR);
+  carCtx.scale(CAR_DPR,CAR_DPR);
+}
+
+/* Вершины модели (X-ширина, Y-высота, Z-длина; машина смотрит в +Z) */
+var V={
+  bl0:[-26,-10,-58], br0:[26,-10,-58], fr0:[26,-10,58], fl0:[-26,-10,58],
+  bl1:[-28,6,-58],   br1:[28,6,-58],   fr1:[28,4,58],   fl1:[-28,4,58],
+  bl2:[-20,22,-32],  br2:[20,22,-32],  fr2:[20,22,12],  fl2:[-20,22,12]
+};
+var EDGES=[
+  ['bl0','br0'],['br0','fr0'],['fr0','fl0'],['fl0','bl0'],
+  ['bl1','br1'],['br1','fr1'],['fr1','fl1'],['fl1','bl1'],
+  ['bl0','bl1'],['br0','br1'],['fr0','fr1'],['fl0','fl1'],
+  ['bl1','bl2'],['br1','br2'],['fr1','fr2'],['fl1','fl2'],
+  ['bl2','br2'],['br2','fr2'],['fr2','fl2'],['fl2','bl2'],
+  ['bl2','bl1'],['br2','br1']
+];
+var FACES=[
+  ['bl1','br1','fr1','fl1'],
+  ['bl2','br2','fr2','fl2'],
+  ['bl1','bl2','fl2','fl1'],
+  ['br1','br2','fr2','fr1'],
+  ['fr1','fr2','fl2','fl1'],
+  ['bl1','br1','br2','bl2']
+];
+
+/* Колёса (восьмиугольники по бокам) */
+function wheelPts(cx,cy,cz,r){
+  var pts=[];
+  for(var i=0;i<8;i++){
+    var a=i/8*Math.PI*2;
+    pts.push([cx,cy+Math.cos(a)*r,cz+Math.sin(a)*r]);
+  }
+  return pts;
+}
+var WHEELS=[
+  wheelPts(-28,-8,36,10), wheelPts(28,-8,36,10),
+  wheelPts(-28,-8,-38,10), wheelPts(28,-8,-38,10)
+];
+
+var carRotY=0, carRotX=-0.55;
+
+function carProject(p){
+  var cy=Math.cos(carRotY), sy=Math.sin(carRotY);
+  var x=p[0]*cy-p[2]*sy;
+  var z=p[0]*sy+p[2]*cy;
+  var y=p[1];
+  var cx=Math.cos(carRotX), sx=Math.sin(carRotX);
+  var y2=y*cx-z*sx;
+  var z2=y*sx+z*cx;
+  var fov=220, dist=180;
+  var s=fov/(fov+z2+dist);
+  return [CAR_CX+x*s, CAR_CY-y2*s, z2];
+}
+
+function drawCar3D(t,spd,themeIdx){
+  if(!carCtx) return;
+  var th=THEMES[themeIdx]||THEMES[0];
+  carCtx.clearRect(0,0,CAR_W,CAR_H);
+
+  /* Вращение: медленно крутится + лёгкий наклон от скорости */
+  carRotY+=0.008;
+  carRotX=-0.55-Math.min(0.15,spd/400);
+
+  var headL=carProject([-18,-1,58]);
+  var headR=carProject([18,-1,58]);
+
+  /* Сканирующая плоскость (Y плавает от -12 до 24) */
+  var scanY=-12+((t*22)%36);
+  var scanPts=[
+    carProject([-34,scanY,-65]), carProject([34,scanY,-65]),
+    carProject([34,scanY,65]),   carProject([-34,scanY,65])
+  ];
+
+  /* Грани (полупрозрачная заливка) */
+  carCtx.lineJoin='round';
+  FACES.forEach(function(f,i){
+    var pts=f.map(function(k){ return carProject(V[k]); });
+    carCtx.beginPath();
+    pts.forEach(function(p,j){ j?carCtx.lineTo(p[0],p[1]):carCtx.moveTo(p[0],p[1]); });
+    carCtx.closePath();
+    carCtx.fillStyle=hexA(th.cyan,0.06+0.04*Math.sin(t*2+i));
+    carCtx.fill();
+  });
+
+  /* Сканирующая плоскость */
+  carCtx.beginPath();
+  scanPts.forEach(function(p,j){ j?carCtx.lineTo(p[0],p[1]):carCtx.moveTo(p[0],p[1]); });
+  carCtx.closePath();
+  carCtx.fillStyle=hexA(th.green,0.14);
+  carCtx.fill();
+  carCtx.strokeStyle=hexA(th.green,0.55);
+  carCtx.lineWidth=1;
+  carCtx.stroke();
+
+  /* Рёбра кузова */
+  carCtx.lineWidth=1.2;
+  EDGES.forEach(function(e){
+    var a=carProject(V[e[0]]), b=carProject(V[e[1]]);
+    carCtx.strokeStyle=hexA(th.cyan,0.75);
+    carCtx.beginPath();
+    carCtx.moveTo(a[0],a[1]); carCtx.lineTo(b[0],b[1]);
+    carCtx.stroke();
+  });
+
+  /* Колёса */
+  WHEELS.forEach(function(w){
+    var pts=w.map(function(p){ return carProject(p); });
+    carCtx.beginPath();
+    pts.forEach(function(p,j){ j?carCtx.lineTo(p[0],p[1]):carCtx.moveTo(p[0],p[1]); });
+    carCtx.closePath();
+    carCtx.strokeStyle=hexA(th.mag,0.8);
+    carCtx.lineWidth=1.2;
+    carCtx.stroke();
+    carCtx.fillStyle=hexA(th.mag,0.12);
+    carCtx.fill();
+  });
+
+  /* Фары (свечение) */
+  [headL,headR].forEach(function(hp){
+    var g=carCtx.createRadialGradient(hp[0],hp[1],0,hp[0],hp[1],16);
+    g.addColorStop(0,'rgba(255,245,190,.9)');
+    g.addColorStop(1,'rgba(255,245,190,0)');
+    carCtx.fillStyle=g;
+    carCtx.beginPath();
+    carCtx.arc(hp[0],hp[1],16,0,Math.PI*2);
+    carCtx.fill();
+  });
+
+  /* Конусы фар */
+  var beamPtsL=[carProject([-18,-1,58]),carProject([-28,-6,90]),carProject([-8,-6,90])];
+  var beamPtsR=[carProject([18,-1,58]), carProject([8,-6,90]), carProject([28,-6,90])];
+  [beamPtsL,beamPtsR].forEach(function(bp){
+    carCtx.beginPath();
+    bp.forEach(function(p,j){ j?carCtx.lineTo(p[0],p[1]):carCtx.moveTo(p[0],p[1]); });
+    carCtx.closePath();
+    carCtx.fillStyle='rgba(255,245,190,.16)';
+    carCtx.fill();
+  });
+
+  /* Центральная ось */
+  carCtx.strokeStyle=hexA(th.green,0.35);
+  carCtx.lineWidth=1;
+  carCtx.beginPath();
+  var c1=carProject([0,0,-60]), c2=carProject([0,0,60]);
+  carCtx.moveTo(c1[0],c1[1]); carCtx.lineTo(c2[0],c2[1]);
+  carCtx.stroke();
+}
+
 function renderGauges(){
   var t=th();
   var rpmMax=(mode===1)?8000:7000;
